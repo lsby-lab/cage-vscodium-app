@@ -4,6 +4,8 @@
 
 插件本体在 [`vscodium-app`](vscodium-app)，功能、设置和联网说明见[插件说明](vscodium-app/README.md)。
 
+![在 Cage 中打开的 VSCodium](docs/images/editor.webp)
+
 ## 为什么做这个插件
 
 在 Cage 里开发，项目可以放在电脑上，也可以放在虚拟机里。
@@ -17,7 +19,25 @@
 
 这种方式缺少一个方便的界面，用来查看 AI 改了哪些文件，以及 Git 有哪些变更。这个插件把 VSCodium 放进 Cage 侧栏，让你直接打开虚拟机里的项目，浏览代码、查看 diff 和管理 Git 提交。
 
-## 手动安装
+## 安装
+
+### 让 AI 安装
+
+先在 Cage 的「插件设置」中开启「允许 Claude 使用这台电脑」，然后把下面这段话发给 Cage 里的 Claude：
+
+```text
+请帮我安装这个 Cage 插件：https://github.com/lsby-lab/cage-vscodium-app
+
+1. 阅读仓库的 README，检查 vscodium-app 文件夹里的内容。
+2. 把 vscodium-app 文件夹复制到我电脑（不是虚拟机）的 ~/.claude-cage/plugins/ 下。如果已有同名插件，先移到 ~/.claude-cage/plugins-removed/ 备份。
+3. 重新加载 Cage 插件，确认 vscodium-app 已被识别。
+4. 在虚拟机的 ~/.config/VSCodium/User/settings.json 中把 files.simpleDialog.enable 设为 true，保留已有的其他设置。
+5. 告诉我接下来需要在 Cage 里点击什么。
+```
+
+过程中 Cage 会弹窗请你确认对电脑的操作。完成后，在插件页找到 VSCodium，点击下载并安装，再从侧栏打开。
+
+### 手动安装
 
 1. 把 `vscodium-app` 文件夹复制到本机的 `~/.claude-cage/plugins/` 下（Windows 为 `%USERPROFILE%\.claude-cage\plugins\`）。
 2. 在 Cage 的插件页点击「重新加载」。
